@@ -2,16 +2,19 @@ import React from 'react';
 import { Link } from 'wouter';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { ExternalLink, Globe, Server, ShoppingBag, Search, Mail, ArrowRight } from 'lucide-react';
+import { ExternalLink, Globe, Server, ShoppingBag, Search, Mail, ArrowRight, Check } from 'lucide-react';
 import { useTranslation } from '../i18n/context';
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
+const fadeLeft = { hidden: { opacity: 0, x: -32 }, visible: { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
+const fadeRight = { hidden: { opacity: 0, x: 32 }, visible: { opacity: 1, x: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 
-function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
+function Reveal({ children, className, variant = 'up' }: { children: React.ReactNode; className?: string; variant?: 'up' | 'left' | 'right' }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-60px' });
-  return <motion.div ref={ref} variants={fadeUp} initial="hidden" animate={inView ? 'visible' : 'hidden'} className={className}>{children}</motion.div>;
+  const v = variant === 'left' ? fadeLeft : variant === 'right' ? fadeRight : fadeUp;
+  return <motion.div ref={ref} variants={v} initial="hidden" animate={inView ? 'visible' : 'hidden'} className={className}>{children}</motion.div>;
 }
 function RevealGroup({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -20,139 +23,136 @@ function RevealGroup({ children, className }: { children: React.ReactNode; class
 }
 
 const platformIcons = [Globe, Server, ShoppingBag, Search, Mail];
-
-const platforms = [
-  {
-    name: "ZenaDomains",
-    url: "https://zenadomains.it",
-    badge: "Domain Registrar",
-    desc: "Our own domain registrar for clients. Register, renew and manage domains with full DNS control and WHOIS privacy.",
-    highlights: [
-      "Register & renew .it, .com, .eu and 500+ TLDs",
-      "Full DNS zone management via intuitive panel",
-      "WHOIS privacy protection included",
-      "Domain transfer with zero downtime",
-      "Nameservers: asterix.zenahost.it / panoramix.zenahost.it",
-    ],
-  },
-  {
-    name: "Zena.host",
-    url: "https://zena.host",
-    badge: "Hosting Portal",
-    desc: "The managed hosting portal where clients can view their hosting packages, resource usage and service status.",
-    highlights: [
-      "HestiaCP-powered control panel",
-      "Live resource & service status dashboard",
-      "Manage domains, mailboxes and databases",
-      "Backed by OVH & Hetzner infrastructure",
-      "Nextcloud file storage available as add-on",
-    ],
-  },
-  {
-    name: "ZenaConsult Products",
-    url: "https://products.zenaconsult.com",
-    badge: "Product Catalog",
-    desc: "Our curated Amazon product catalog: hardware, accessories and peripherals we recommend and can source for clients.",
-    highlights: [
-      "Vetted workstations, laptops & peripherals",
-      "Server and NAS hardware recommendations",
-      "Direct procurement via ZenaConsult",
-      "Enterprise & SMB configurations",
-      "Updated regularly with new products",
-    ],
-  },
-  {
-    name: "DNS Inspector",
-    url: "https://dns.zena.host",
-    badge: "Free Tool",
-    desc: "Free DNS lookup and diagnostic tool. Check A, MX, TXT, CNAME and other records for any domain instantly.",
-    highlights: [
-      "A, AAAA, MX, TXT, CNAME, NS lookups",
-      "Instant propagation check worldwide",
-      "No account required; fully public",
-      "Useful for email deliverability debugging",
-      "SSL certificate validity check",
-    ],
-  },
-  {
-    name: "DKIM Capture Lab",
-    url: "https://dkim.zena.host",
-    badge: "Free Tool",
-    desc: "Test and verify DKIM signatures on outbound email. Useful for diagnosing email deliverability issues.",
-    highlights: [
-      "Unique capture address per test session",
-      "Verifies DKIM signature validity",
-      "Shows SPF and DMARC alignment",
-      "Raw email headers inspection",
-      "Diagnose deliverability issues before going live",
-    ],
-  },
-];
+const platformIds = ['zenadomains', 'zenahost', 'products', 'dns-inspector', 'dkim-capture'];
 
 export function Platforms() {
+  const { t } = useTranslation();
+  const p = t.platformsPage;
+
   return (
     <>
       {/* Hero */}
       <section className="page-hero page-hero--accent">
         <div className="container">
           <Reveal>
-            <span className="section-eyebrow">Our Platforms</span>
-            <h1 className="page-hero__title">Tools & portals built for our clients</h1>
-            <p className="page-hero__sub">
-              Beyond advisory and support, ZenaConsult operates a suite of dedicated platforms: from domain registration to free diagnostic tools, all designed to put you in control of your IT.
-            </p>
+            <span className="section-eyebrow">{p.eyebrow}</span>
+            <h1 className="page-hero__title">{p.hero}</h1>
+            <p className="page-hero__sub">{p.heroSub}</p>
+          </Reveal>
+          <Reveal>
+            <div className="platforms-nav">
+              {p.platforms.map((platform, i) => {
+                const Icon = platformIcons[i];
+                return (
+                  <a key={platformIds[i]} href={`#${platformIds[i]}`} className="platforms-nav__item">
+                    <Icon size={15} />
+                    {platform.name}
+                  </a>
+                );
+              })}
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Platform cards */}
-      <section className="section">
-        <div className="container">
-          <RevealGroup className="platforms-grid">
-            {platforms.map((p, i) => {
-              const Icon = platformIcons[i % platformIcons.length];
-              return (
-                <motion.div key={p.name} variants={fadeUp} className="platform-card">
-                  <div className="platform-card__header">
-                    <div className="platform-card__icon">
-                      <Icon size={24} />
+      {/* One section per platform */}
+      {p.platforms.map((platform, i) => {
+        const Icon = platformIcons[i];
+        const isEven = i % 2 === 0;
+        return (
+          <section
+            key={platformIds[i]}
+            id={platformIds[i]}
+            className={`platform-section${isEven ? '' : ' platform-section--alt'}`}
+          >
+            <div className="container">
+              <div className="platform-section__inner">
+                {/* Left col: text */}
+                <Reveal className="platform-section__content" variant={isEven ? 'left' : 'right'}>
+                  <div className="platform-section__meta">
+                    <div className="platform-section__icon">
+                      <Icon size={22} />
                     </div>
-                    <div>
-                      <span className="platform-card__badge">{p.badge}</span>
-                      <h2 className="platform-card__name">{p.name}</h2>
-                    </div>
+                    <span className="platform-card__badge">{platform.badge}</span>
                   </div>
-                  <p className="platform-card__desc">{p.desc}</p>
-                  <ul className="platform-card__list">
-                    {p.highlights.map((h, j) => (
-                      <li key={j}>{h}</li>
-                    ))}
-                  </ul>
+                  <h2 className="platform-section__name">{platform.name}</h2>
+                  <p className="platform-section__tagline">{platform.tagline}</p>
+                  <p className="platform-section__desc">{platform.desc}</p>
+                  {platform.body && (
+                    <div className="platform-section__body">
+                      {platform.body.split('\n\n').map((para, j) => (
+                        <p key={j}>{para}</p>
+                      ))}
+                    </div>
+                  )}
                   <a
-                    href={p.url}
+                    href={platform.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--accent-outline btn--sm platform-card__cta"
+                    className="btn btn--primary btn--sm platform-section__cta"
                   >
-                    Visit {p.name} <ExternalLink size={14} />
+                    {platform.cta} <ExternalLink size={14} />
                   </a>
-                </motion.div>
-              );
-            })}
-          </RevealGroup>
-        </div>
-      </section>
+                </Reveal>
+
+                {/* Right col: features + optional compare */}
+                <div className="platform-section__sidebar">
+                  <Reveal variant={isEven ? 'right' : 'left'}>
+                    <div className="platform-features">
+                      <h3 className="platform-features__title">{p.featuresTitle}</h3>
+                      <RevealGroup>
+                        <ul className="platform-features__list">
+                          {platform.features.map((f, j) => (
+                            <motion.li key={j} variants={fadeUp} className="platform-features__item">
+                              <Check size={15} className="platform-features__check" />
+                              {f}
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </RevealGroup>
+                    </div>
+                  </Reveal>
+
+                  {platform.compare && (
+                    <Reveal variant={isEven ? 'right' : 'left'}>
+                      <div className="platform-compare">
+                        <h3 className="platform-features__title">{p.howWeDiffer}</h3>
+                        <table className="platform-compare__table">
+                          <thead>
+                            <tr>
+                              <th></th>
+                              <th>{platform.compareUs}</th>
+                              <th>{platform.compareThem}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {platform.compare.map((row, j) => (
+                              <tr key={j}>
+                                <td className="platform-compare__aspect">{row.aspect}</td>
+                                <td className="platform-compare__us">{row.us}</td>
+                                <td className="platform-compare__them">{row.them}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </Reveal>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       {/* CTA */}
       <section className="section" style={{ background: 'var(--surface-light)' }}>
         <div className="container" style={{ textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
           <Reveal>
-            <h2 className="section-title">Need help getting started?</h2>
-            <p className="section-sub" style={{ marginBottom: '2rem' }}>
-              Our team can set up and configure any of these platforms for your business. Get in touch and we'll handle the technical side.
-            </p>
+            <h2 className="section-title">{p.ctaNeedHelp}</h2>
+            <p className="section-sub" style={{ marginBottom: '2rem' }}>{p.ctaNeedHelpSub}</p>
             <Link href="/contact" className="btn btn--primary btn--lg">
-              Talk to us <ArrowRight size={18} />
+              {p.ctaTalk} <ArrowRight size={18} />
             </Link>
           </Reveal>
         </div>

@@ -24,6 +24,8 @@ export function Contact() {
 
   const [form, setForm] = useState<FormState>({ name: '', email: '', message: '', company: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<FormState>>({});
 
   const validate = (): boolean => {
@@ -35,15 +37,25 @@ export function Contact() {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (form.company) return; // honeypot triggered
     if (!validate()) return;
-    // mailto fallback
-    const subject = encodeURIComponent(`ZenaConsult inquiry from ${form.name}`);
-    const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
-    window.location.href = `mailto:${c.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    setSending(true);
+    setSendError(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: form.name, email: form.email, message: form.message }),
+      });
+      if (!res.ok) throw new Error('Send failed');
+      setSubmitted(true);
+    } catch {
+      setSendError('Something went wrong. Please try again or email us directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const update = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -131,8 +143,9 @@ export function Contact() {
                     {errors.message && <span className="form-error">{errors.message}</span>}
                   </div>
 
-                  <button type="submit" className="btn btn--primary btn--lg" style={{ width: '100%', justifyContent: 'center' }}>
-                    {c.submit}
+                  {sendError && <p style={{ color: 'var(--zc-error, #e53e3e)', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{sendError}</p>}
+                  <button type="submit" className="btn btn--primary btn--lg" style={{ width: '100%', justifyContent: 'center' }} disabled={sending}>
+                    {sending ? 'Sending…' : c.submit}
                   </button>
                 </form>
               )}

@@ -73,7 +73,7 @@ export function About() {
               <h2 className="section-title">{a.valuesTitle}</h2>
             </div>
           </Reveal>
-          <RevealGroup className="diff__grid">
+          <RevealGroup className="diff__grid diff__grid--2col">
             {a.values.map((v, i) => (
               <motion.div key={i} variants={fadeUp} className="diff__card">
                 <div className="diff__icon"><Award size={22} /></div>

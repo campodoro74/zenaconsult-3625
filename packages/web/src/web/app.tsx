@@ -9,7 +9,6 @@ function ScrollToTop() {
   return null;
 }
 import { LanguageProvider } from './i18n/context';
-import { AnnouncementBar } from './components/layout/AnnouncementBar';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { Home } from './pages/index';
@@ -32,14 +31,15 @@ import { M365Page } from './pages/services/m365';
 import { SecurityPage } from './pages/services/security';
 import { WebPage } from './pages/services/web';
 import { VoipPage } from './pages/services/voip';
+import { CookieBanner } from './components/layout/CookieBanner';
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <AnnouncementBar />
       <Navbar />
       <main>{children}</main>
       <Footer />
+      <CookieBanner />
     </>
   );
 }

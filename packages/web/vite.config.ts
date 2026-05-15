@@ -8,7 +8,7 @@ import honoDevPlugin from "./vite/plugins/hono-dev-plugin";
 const root = path.resolve(__dirname, "../..");
 
 export default defineConfig(({ mode }) => {
-	const env = loadEnv(mode, root, '');
+	const env = loadEnv(mode, __dirname, '');
 	Object.assign(process.env, env);
 
 	return {
@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
 			},
 		},
 		server: {
+			port: 4200,
 			allowedHosts: true,
 			hmr: { overlay: false, }
 		}

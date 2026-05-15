@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 import { useTranslation } from '../i18n/context';
 
 const fadeUp = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } } };
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.06 } } };
 
 function Reveal({ children, className }: { children: React.ReactNode; className?: string }) {
   const ref = useRef(null);
@@ -19,81 +19,37 @@ function RevealGroup({ children, className }: { children: React.ReactNode; class
   return <motion.div ref={ref} variants={stagger} initial="hidden" animate={inView ? 'visible' : 'hidden'} className={className}>{children}</motion.div>;
 }
 
-const partnerGroups = [
-  {
-    category: 'Remote management & automation',
-    partners: [
-      { name: 'Action1',    logo: '/brands/action1.svg',       desc: 'RMM · patching · endpoints',       url: 'https://action1.com' },
-      { name: 'Atera',      logo: '/brands/atera.svg',         desc: 'RMM · ticketing · workflows',      url: 'https://atera.com' },
-    ],
-  },
-  {
-    category: 'Security',
-    partners: [
-      { name: 'Bitdefender', logo: '/brands/bitdefender.svg',  desc: 'GravityZone · endpoint security',  url: 'https://bitdefender.com' },
-      { name: 'Microsoft',   logo: '/brands/microsoft.svg',    desc: 'Identity · security · M365',       url: 'https://microsoft.com' },
-    ],
-  },
-  {
-    category: 'Productivity & creative',
-    partners: [
-      { name: 'Adobe',       logo: '/brands/adobe.svg',        desc: 'Creative Cloud · licensing',       url: 'https://adobe.com' },
-      { name: 'GFI / Kerio', logo: '/brands/kerio-connect.svg',desc: 'Kerio Connect · mail · groupware', url: 'https://gfi.com' },
-    ],
-  },
-  {
-    category: 'Voice & communications',
-    partners: [
-      { name: '3CX',         logo: '/brands/3cx.png',          desc: 'VoIP PBX · SIP · trunks',          url: 'https://3cx.com' },
-    ],
-  },
-  {
-    category: 'Networking',
-    partners: [
-      { name: 'Ubiquiti',    logo: '/brands/ubiquiti.svg',     desc: 'Wi-Fi · switching',                url: 'https://ui.com' },
-      { name: 'TP-Link',     logo: '/brands/tplink.svg',       desc: 'SMB networking',                   url: 'https://tp-link.com' },
-      { name: 'Zyxel',       logo: '/brands/zyxel.png',        desc: 'Networking · accessories',         url: 'https://zyxel.com' },
-    ],
-  },
-  {
-    category: 'Firewalls',
-    partners: [
-      { name: 'OPNsense',    logo: '/brands/opnsense.svg',     desc: 'Segmentation · policies',          url: 'https://opnsense.org' },
-      { name: 'pfSense',     logo: '/brands/pfsense.svg',      desc: 'Routing · VPN',                    url: 'https://pfsense.org' },
-    ],
-  },
-  {
-    category: 'Servers, virtualization & storage',
-    partners: [
-      { name: 'Proxmox',     logo: '/brands/proxmox.svg',      desc: 'Virtualization · clusters',        url: 'https://proxmox.com' },
-      { name: 'Synology',    logo: '/brands/synology.svg',     desc: 'NAS · backup · sharing',           url: 'https://synology.com' },
-      { name: 'QNAP',        logo: '/brands/qnap.svg',         desc: 'NAS · storage',                    url: 'https://qnap.com' },
-      { name: 'Supermicro',  logo: '/brands/supermicro.png',   desc: 'Servers · components',             url: 'https://supermicro.com' },
-    ],
-  },
-  {
-    category: 'Cloud & hosting',
-    partners: [
-      { name: 'OVHcloud',    logo: '/brands/ovh.svg',          desc: 'Cloud · hosting',                  url: 'https://ovhcloud.com' },
-      { name: 'IONOS',       logo: '/brands/ionos.svg',        desc: 'Hosting · domains',                url: 'https://ionos.com' },
-      { name: 'Hetzner',     logo: '/brands/hetzner.svg',      desc: 'Cloud · dedicated',                url: 'https://hetzner.com' },
-    ],
-  },
-  {
-    category: 'Hardware (endpoints)',
-    partners: [
-      { name: 'Lenovo',      logo: '/brands/lenovo.svg',       desc: 'Workstations · laptops · fleet',   url: 'https://lenovo.com' },
-      { name: 'Dell',        logo: '/brands/dell.svg',         desc: 'Workstations · laptops',           url: 'https://dell.com' },
-      { name: 'HP',          logo: '/brands/hp.svg',           desc: 'Workstations · printers',          url: 'https://hp.com' },
-      { name: 'Apple',       logo: '/brands/apple.svg',        desc: 'macOS · devices',                  url: 'https://apple.com' },
-    ],
-  },
-  {
-    category: 'Procurement',
-    partners: [
-      { name: 'Brevi',       logo: '/brands/brevi.png',        desc: 'Procurement · availability',       url: 'https://brevi.it' },
-    ],
-  },
+const partners = [
+  // Security & Management
+  { name: 'Bitdefender', tag: 'Endpoint Security',      logo: '/brands/bitdefender.png',    url: 'https://bitdefender.com' },
+  { name: 'Action1',     tag: 'Patch Management',        logo: '/brands/action1.png',        url: 'https://action1.com' },
+  { name: 'Atera',       tag: 'RMM & Helpdesk',          logo: '/brands/atera.png',          url: 'https://atera.com' },
+  { name: 'Microsoft',   tag: 'Cloud & Productivity',    logo: '/brands/microsoft.png',      url: 'https://microsoft.com' },
+  // Networking & Firewall
+  { name: 'Ubiquiti',    tag: 'Networking',               logo: '/brands/ubiquiti.png',       url: 'https://ui.com' },
+  { name: 'TP-Link',     tag: 'Networking',               logo: '/brands/tplink.png',         url: 'https://tp-link.com' },
+  { name: 'Zyxel',       tag: 'Networking & Firewall',    logo: '/brands/zyxel.png',          url: 'https://zyxel.com' },
+  { name: 'OPNsense',    tag: 'Firewall & Routing',       logo: '/brands/opnsense.png',       url: 'https://opnsense.org' },
+  { name: 'pfSense',     tag: 'Firewall & Routing',       logo: '/brands/pfsense.png',        url: 'https://pfsense.org' },
+  // Communications
+  { name: '3CX',         tag: 'VoIP & Unified Comms',    logo: '/brands/3cx-partner.webp',   url: 'https://3cx.com' },
+  { name: 'GFI / Kerio', tag: 'Email & UTM',              logo: '/brands/kerio-connect.png',  url: 'https://gfi.com' },
+  { name: 'Adobe',       tag: 'Creative & Document',      logo: '/brands/adobe.png',          url: 'https://adobe.com' },
+  // Storage & Virtualisation
+  { name: 'Synology',    tag: 'NAS & Backup',             logo: '/brands/synology.png',       url: 'https://synology.com' },
+  { name: 'QNAP',        tag: 'NAS & Storage',            logo: '/brands/qnap.png',           url: 'https://qnap.com' },
+  { name: 'Proxmox',     tag: 'Virtualisation',            logo: '/brands/proxmox.png',        url: 'https://proxmox.com' },
+  { name: 'Supermicro',  tag: 'Server Hardware',          logo: '/brands/supermicro.png',     url: 'https://supermicro.com' },
+  // Cloud & Hosting
+  { name: 'OVHcloud',    tag: 'Cloud Hosting',            logo: '/brands/ovh.png',            url: 'https://ovhcloud.com' },
+  { name: 'Hetzner',     tag: 'Cloud Hosting',            logo: '/brands/hetzner.png',        url: 'https://hetzner.com' },
+  { name: 'IONOS',       tag: 'Cloud & Domains',          logo: '/brands/ionos.png',          url: 'https://ionos.com' },
+  // Hardware
+  { name: 'Dell',        tag: 'Workstations & Servers',   logo: '/brands/dell.png',           url: 'https://dell.com' },
+  { name: 'Lenovo',      tag: 'Workstations & Servers',   logo: '/brands/lenovo.png',         url: 'https://lenovo.com' },
+  { name: 'HP',          tag: 'Workstations & Printers',  logo: '/brands/hp.png',             url: 'https://hp.com' },
+  { name: 'Apple',       tag: 'Mac & Mobile Devices',     logo: '/brands/apple.png',          url: 'https://apple.com' },
+  { name: 'Brevi',       tag: 'AV & Collaboration',       logo: '/brands/brevi.png',          url: 'https://brevi.it' },
 ];
 
 export function Partners() {
@@ -113,39 +69,32 @@ export function Partners() {
         </div>
       </section>
 
-      {/* Partners by category */}
+      {/* Flat logo grid */}
       <section className="section">
         <div className="container">
-          {partnerGroups.map((group) => (
-            <div key={group.category} className="partner-group">
-              <Reveal>
-                <h2 className="partner-group__title">{group.category}</h2>
-              </Reveal>
-              <RevealGroup className="partner-logo-grid">
-                {group.partners.map((partner) => (
-                  <motion.a
-                    key={partner.name}
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variants={fadeUp}
-                    className="partner-logo-card"
-                  >
-                    <div className="partner-logo-card__img-wrap">
-                      <img
-                        src={partner.logo}
-                        alt={partner.name}
-                        className="partner-logo-card__img"
-                        loading="lazy"
-                      />
-                    </div>
-                    <span className="partner-logo-card__name">{partner.name}</span>
-                    <span className="partner-logo-card__desc">{partner.desc}</span>
-                  </motion.a>
-                ))}
-              </RevealGroup>
-            </div>
-          ))}
+          <RevealGroup className="partner-logo-grid">
+            {partners.map((partner) => (
+              <motion.a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                variants={fadeUp}
+                className="partner-logo-card"
+              >
+                <div className="partner-logo-card__img-wrap">
+                  <img
+                    src={partner.logo}
+                    alt={partner.name}
+                    className="partner-logo-card__img"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="partner-logo-card__name">{partner.name}</span>
+                <span className="partner-logo-card__tag">{partner.tag}</span>
+              </motion.a>
+            ))}
+          </RevealGroup>
         </div>
       </section>
 

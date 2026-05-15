@@ -39,10 +39,10 @@ export function Home() {
   const { t } = useTranslation();
 
   const stats = [
-    { value: '200+', label: t.home.stats[0] },
-    { value: '98%', label: t.home.stats[1] },
-    { value: '15+', label: t.home.stats[2] },
-    { value: '3x', label: t.home.stats[3] },
+    { value: '200+',  label: t.home.stats[0] },
+    { value: '35+',   label: t.home.stats[1] },
+    { value: '4',     label: t.home.stats[2] },
+    { value: '1000+', label: t.home.stats[3] },
   ];
 
   return (

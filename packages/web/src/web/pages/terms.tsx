@@ -6,29 +6,30 @@ export function Terms() {
   const { t } = useTranslation();
 
   return (
-    <main className="privacy-page">
-      <section className="privacy-hero">
+    <>
+      <section className="page-hero">
         <div className="container">
-          <h1 className="privacy-hero__heading">{t.terms.heading}</h1>
-          <p className="privacy-hero__intro">{t.terms.intro}</p>
+          <span className="section-eyebrow">{t.terms.eyebrow}</span>
+          <h1 className="page-hero__title">{t.terms.heading}</h1>
+          <p className="page-hero__sub">{t.terms.intro}</p>
         </div>
       </section>
 
-      <section className="privacy-content">
+      <section className="section">
         <div className="container">
-          <div className="privacy-body">
+          <div className="legal-body">
             {t.terms.sections.map((section) => (
-              <div key={section.title} className="privacy-section">
-                <h2 className="privacy-section__title">{section.title}</h2>
+              <div key={section.title} className="legal-section">
+                <h2 className="legal-section__title">{section.title}</h2>
                 {section.isList ? (
-                  <ul className="privacy-section__list">
+                  <ul className="legal-section__list">
                     {section.body.split('\n').filter(Boolean).map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
                   </ul>
                 ) : (
                   section.body.split('\n\n').map((para, i) => (
-                    <p key={i} className="privacy-section__body">
+                    <p key={i} className="legal-section__body">
                       {para.split('\n').map((line, j, arr) => (
                         <React.Fragment key={j}>
                           {line}{j < arr.length - 1 && <br />}
@@ -40,14 +41,14 @@ export function Terms() {
               </div>
             ))}
 
-            <div className="privacy-contact">
+            <div className="legal-cta">
               <Link href="/contact" className="btn btn--primary">
-                Contact Us
+                {t.nav.cta}
               </Link>
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </>
   );
 }

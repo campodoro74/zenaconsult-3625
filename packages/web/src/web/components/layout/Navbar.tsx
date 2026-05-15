@@ -40,7 +40,7 @@ export function Navbar() {
       })),
     },
     { label: t.nav.itConcierge, href: '/it-concierge' },
-    { label: 'Our Platforms', href: '/platforms' },
+    { label: t.nav.platforms, href: '/platforms' },
     { label: t.nav.pricing, href: '/pricing' },
     { label: t.nav.about, href: '/about' },
     { label: t.nav.partners, href: '/partners' },
